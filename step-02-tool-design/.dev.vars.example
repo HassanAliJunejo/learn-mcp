@@ -1,0 +1,2 @@
+# Example dev vars for step-02-tool-design
+# No secrets required for this step; KV binding is configured in wrangler.jsonc.
