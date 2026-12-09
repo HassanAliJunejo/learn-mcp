@@ -1,2 +1,1 @@
-# Example dev vars for step-03-resources-and-prompts
-# No secrets required for this step; KV binding is configured in wrangler.jsonc.
+BETTER_AUTH_SECRET=your-better-auth-secret-here
