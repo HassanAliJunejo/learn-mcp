@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796821979754,
+      "tag": "0000_lively_scrambler",
+      "breakpoints": true
+    }
+  ]
+}
