@@ -18,7 +18,7 @@ declare global {
   namespace Cloudflare {
     interface Env {
       BETTER_AUTH_SECRET: string;
-      BETTER_AUTH_URL: string;
+      BETTER_AUTH_URL?: string;
     }
   }
 }
@@ -102,7 +102,7 @@ async function mintToken(opts: {
 }): Promise<string> {
   const auth = createAuth(env.AUTH_DB, {
     BETTER_AUTH_SECRET: env.BETTER_AUTH_SECRET,
-    BETTER_AUTH_URL: env.BETTER_AUTH_URL,
+    BETTER_AUTH_URL: env.BETTER_AUTH_URL ?? ORIGIN,
   });
   const payload: Record<string, unknown> = {
     sub: opts.sub,

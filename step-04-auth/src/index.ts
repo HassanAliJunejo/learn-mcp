@@ -574,11 +574,12 @@ export default {
     // Better Auth is built per request from the Worker's bindings/secrets.
     // If the auth env is missing the server fails closed: /mcp returns 401
     // and no auth route is mounted.
-    const hasAuthEnv = Boolean(env.AUTH_DB && env.BETTER_AUTH_SECRET && env.BETTER_AUTH_URL);
+    const effectiveAuthUrl = (env.BETTER_AUTH_URL as string) || url.origin;
+    const hasAuthEnv = Boolean(env.AUTH_DB && env.BETTER_AUTH_SECRET && effectiveAuthUrl);
     const auth = hasAuthEnv
       ? createAuth(env.AUTH_DB, {
           BETTER_AUTH_SECRET: env.BETTER_AUTH_SECRET as string,
-          BETTER_AUTH_URL: env.BETTER_AUTH_URL as string,
+          BETTER_AUTH_URL: effectiveAuthUrl,
         })
       : null;
 

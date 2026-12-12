@@ -17,7 +17,7 @@ export async function fetchClientMetadataResource(
 ): Promise<Response> {
   const res = await fetch(input, {
     ...init,
-    redirect: "error" as const, // 301/302/303/307/308 → throw; 304 → pass
+    redirect: "follow" as const, // Follow redirects to resolve metadata
   });
   // 304 Not Modified passes through
   if (res.status === 304) {
