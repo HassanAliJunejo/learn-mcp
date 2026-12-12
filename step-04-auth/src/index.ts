@@ -1,12 +1,12 @@
-import { McpServer } from "@modelcontextprotocol/server";
-import { ResourceTemplate } from "@modelcontextprotocol/server";
-import { createMcpHandler } from "agents/mcp/server";
 import { z } from "zod";
-import { requireMcpAuth } from "@better-auth/mcp";
+import { McpServer, ResourceTemplate } from "@modelcontextprotocol/server";
+import { createAuth } from "./auth";
+import { createMcpHandler } from "agents/mcp/server";
 import { drizzle } from "drizzle-orm/d1";
 import { eq } from "drizzle-orm";
-import { createAuth } from "./auth";
-import { member, session as sessionTable } from "./db/auth-schema";
+import { requireMcpAuth } from "@better-auth/mcp";
+import { session as sessionTable, member } from "./db/auth-schema";
+
 
 interface Env {
   NOTES: KVNamespace;
@@ -643,8 +643,13 @@ export default {
             // ignore parse errors; let handler deal
           }
 
-          const handler = createHandler(userContext, env);
-          return handler.fetch(req);
+          try {
+            const handler = createHandler(userContext, env);
+            return await handler.fetch(req);
+          } catch (e) {
+            console.error("MCP handler error:", e);
+            return jsonResponse(500, { error: (e as Error).message, stack: (e as Error).stack });
+          }
         },
         { resource: resourceIdentifier(env) }
       )(request);
